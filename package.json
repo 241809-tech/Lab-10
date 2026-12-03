@@ -1,0 +1,28 @@
+{
+  "name": "orbit-supply-store",
+  "version": "2.0.0",
+  "private": true,
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node lab10-server.js",
+    "start:lab9": "npm run build && node dist/src/main.js",
+    "start:dev": "ts-node -r tsconfig-paths/register src/main.ts",
+    "start:legacy": "node server.js",
+    "test": "node --test --test-isolation=none test/api.test.js test/lab10.test.js"
+  },
+  "engines": { "node": ">=24" },
+  "dependencies": {
+    "@nestjs/common": "^11.1.0",
+    "@nestjs/core": "^11.1.0",
+    "@nestjs/platform-express": "^11.1.0",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.3",
+    "@types/node": "^24.0.0",
+    "ts-node": "^10.9.2",
+    "tsconfig-paths": "^4.2.0",
+    "typescript": "^5.8.3"
+  }
+}
