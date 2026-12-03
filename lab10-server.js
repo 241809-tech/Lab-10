@@ -182,7 +182,7 @@ function createStore(dbPath = process.env.DB_PATH || path.join(__dirname, 'data'
         db.prepare('INSERT INTO sessions(token,user_id,expires) VALUES(?,?,?)').run(session,account.id,Date.now()+604800000);
         return send(route==='auth/signup'?201:200,{id:account.id,name:account.name,email:account.email},{'Set-Cookie':`session=${session}; HttpOnly; SameSite=Strict; Path=/; Max-Age=604800`});
       }
-      if(route==='auth/me'&&req.method==='GET')return send(200,requireUser());
+      if(route==='auth/me'&&req.method==='GET')return send(200,user || null);
       if(route==='auth/logout'&&req.method==='POST'){db.prepare('DELETE FROM sessions WHERE token=?').run(token||'');return send(200,{message:'Logged out.'},{'Set-Cookie':'session=; HttpOnly; SameSite=Strict; Path=/; Max-Age=0'});}
 
       if(parts[1]==='products'&&parts.length<=3){

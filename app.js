@@ -42,7 +42,7 @@ async function init(){
   if(page==='cart.html') await renderCart();
   if(page==='checkout.html'){
     const c=await api('cart');if(!c.items.length){location.href='cart.html';return;}
-    document.querySelector('aside').innerHTML=c.items.map(p=>`<p>${escapeHtml(p.name)} &times; ${p.quantity} � ${money(p.lineTotal)}</p>`).join('')+summary(c);
+    document.querySelector('aside').innerHTML=c.items.map(p=>`<p>${escapeHtml(p.name)} &times; ${p.quantity} &times; ${money(p.lineTotal)}</p>`).join('')+summary(c);
     const form=document.querySelector('form');form.removeAttribute('action');form.method='post';
     form.onsubmit=async e=>{e.preventDefault();const button=form.querySelector('button');button.disabled=true;try{const body=Object.fromEntries(['firstName','lastName','contactEmail','address','city','postalCode'].map(k=>[k==='contactEmail'?'email':k,document.getElementById(k).value]));const order=await api('orders','POST',body);location.href=`confirmation.html?id=${encodeURIComponent(order.id)}`;}catch(e){error(e);button.disabled=false;}};
   }
